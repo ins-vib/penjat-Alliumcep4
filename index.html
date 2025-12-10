@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Chuleta A4 – Penjat & Zeros</title>
+<style>
+body {
+    font-family: monospace;
+    font-size: 7.5px;       /* Ajuste para A4 y dos columnas */
+    line-height: 1.2;
+    margin: 8px;
+    color: #000;
+}
+
+h1 {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 11px;
+    margin: 6px 0;
+    border-bottom: 1px solid #000;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+}
+
+.exercise {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.exercise.penjat {
+    width: 60%;  /* Columna 1 más ancha */
+}
+
+.exercise.otros {
+    width: 40%;  /* Columna 2 más estrecha */
+}
+
+pre {
+    background: #f0f0f0;
+    padding: 4px;
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border-left: 3px solid #000;
+    margin-bottom: 6px;
+}
+
+.lapsus {
+    background-color: #fff;
+    border-left: 3px solid #000;
+    padding: 4px;
+    margin-top: 6px;
+}
+
+/* Guía / Parámetros / Métodos / Switch */
+.parametros {
+    background-color: #fff;
+    color: #000;
+    border: 2px solid #000;
+    padding: 6px;
+    margin-top: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 7px;
+}
+
+.parametros h2 {
+    text-align: center;
+    border-bottom: 1px solid #000;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+}
+
+.regla {
+    border: 1px solid #000;
+    padding: 6px 8px;
+    margin-bottom: 6px;
+}
+
+.regla h3 {
+    margin: 0 0 3px 0;
+    font-size: 0.95em;
+}
+
+.regla p, .regla ul {
+    margin: 0;
+    font-size: 0.85em;
+}
+
+/* Para futuras adiciones dentro de la columna derecha */
+.otros-section {
+    margin-top: 6px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>XULETA</h1>
+
+<div class="container">
+
+    <!-- Ejercicio Penjat -->
+    <div class="exercise">
+        <h2>1️⃣ Penjat (Ahorcado)</h2>
+        <pre>
+// Declaración del paquete
+package org.yourcompany.yourproject;
+
+// Importamos librerías necesarias
+import java.util.Random;   // Para generar números aleatorios
+import java.util.Scanner;  // Para leer entrada del usuario
+
+public class Penjat {
+
+// Lista de palabras posibles para el juego.
+// Se define aquí para que cualquier método de la clase pueda acceder a ella.
+static String[] PARAULES = { "hola","cadira","tisores","riu","fotografia","escala",
+                            "llibre","ordinador","ratoli","armari","pati","programa","columna" };
+static String[] DIBUIXOS = {
+    """
+        +---+
+            |
+            |
+            |
+            ===
+    """
+    };
+    Scanner teclat = new Scanner(System.in); // Scanner global
+//M A I N 
+    public static void main(String[] args) {
+    String paraula = obtenirParaula(); // Elegimos palabra aleatoria del array
+    char[] estat = inicialitzarEstat(paraula); // Crea el "estado" visible al jugador: un array de caracteres con guiones bajos.
+    // Cada posición corresponde a una letra de la palabra.
+    int errors = 0; // Contador de errores
+    boolean completada = false; // Indica si la palabra ha sido completada
+    // Bucle principal: se repite mientras no se complete la palabra
+    // y el número de errores sea menor que 6.
+    // Nota: 6 es el máximo porque tenemos 7 dibujos (de 0 a 6).
+    while (!completada && errors < 6) { 
+        mostrarEstat(estat); // Mostramos estado actual.
+        System.out.println("Errors: " + errors + "/6");
+        mostrarNinot(errors); // Dibujo correspondiente a errores
+        char lletra = demanarLletra(); // Pedimos letra al usuario
+boolean correcte = false;
+
+    // Recorremos la palabra para actualizar el estado manualmente
+    for (int i = 0; i < paraula.length(); i = i + 1) {
+    if (paraula.charAt(i) == lletra) {
+        estat[i] = lletra;  // Actualizamos el estado
+        correcte = true;    // Marcamos que la letra fue encontrada
+    }
+    }
+    // Mensajes según si la letra está o no
+    if (correcte == true) {
+        System.out.println("Molt bé! La lletra '" + lletra + "' hi és!");
+    } else {
+        System.out.println("Oh! La lletra '" + lletra + "' no hi és!");
+    errors = errors + 1;
+    }
+     completada = true; // Asumimos que la palabra está completa
+
+    // Recorremos cada letra del estado
+    for (int i = 0; i < estat.length; i = i + 1) {
+        if (estat[i] == '_') {
+            // Si encontramos un guion, la palabra no está completa
+            completada = false;
+        }
+}
+// Al final, 'completada' será true si no hay guiones, false si hay alguno
+    if (completada == true) System.out.println("Enhorabona! Has encertat la paraula: " + paraula);
+    else {
+        mostrarNinot(errors);
+        System.out.println("Has perdut! La paraula era: " + paraula);
+    }
+}
+// MÉTODOS AUXILIARES
+// Devuelve una palabra aleatoria del array PARAULES.
+public static String obtenirParaula() {
+Random generador = new Random();
+// nextInt(n) devuelve un número entre 0 y n - 1.
+int index = generador.nextInt(PARAULES.length); // Índice aleatorio
+return PARAULES[index];
+}
+
+public static void mostrarNinot(int errors) {
+    System.out.println(DIBUIXOS[0]); // Mostramos dibujo único
+}
+public static char demanarLletra() {
+    char lletra = ' '; // Valor por defecto
+    boolean correcte = false; //para repetir hasta entrada válida.
+    while (correcte == false) {
+    System.out.print("Entra una lletra: "); // Pedimos letra
+        String entrada = teclat.nextLine();
+    if (entrada.length() == 1 &&        // La entrada tiene exactamente un carácter
+    entrada.charAt(0) >= 'a' &&       // Ese carácter es mayor o igual a 'a' (minúscula)
+    entrada.charAt(0) <= 'z') {       // Y menor o igual a 'z' (minúscula)
+    //iria todo en una sola linea
+    lletra = entrada.charAt(0);       // Guardamos el carácter válido en 'lletra'
+}
+    correcte = true; // Entrada válida
+    }else {
+    // Mensaje de error y vuelta a pedir la entrada.
+    System.out.println("Entrada no vàlida. Torna a prorovar.");
+            }
+        }
+        return lletra;
+    }
+    // Crea el estado inicial con guiones bajos del mismo tamaño que la palabra.
+   // Cada guion representa una letra sin adivinar aún.
+   public static char[] inicialitzarEstat(String paraula) {
+    // Creamos un array de chars del mismo tamaño que la palabra.
+    char[] estat = new char[paraula.length()];
+    // Rellenamos cada posición con '_' para mostrar letras ocultas.
+    for (int i = 0; i < estat.length; i = i++){
+        estat[i] = '_';
+    }
+       return estat;
+   }
+   // Recorre la palabra y si encuentra la letra, la coloca en 'estat'.
+   // Devuelve true si al menos una posición se actualizó.
+    public static boolean actualitzarEstat(char[] estat, String paraula, char lletra) {
+        boolean trobat = false;// Indica si la letra fue encontrada alguna vez.
+    // Recorremos cada carácter de 'paraula' comprobando si coincide.
+        for (int i = 0; i < paraula.length(); i++) {
+    // Si coincide, actualizamos la posición correspondiente en 'estat'.
+            if (paraula.charAt(i) == lletra) { 
+                estat[i] = lletra; 
+                trobat = true; 
+            }
+        }
+        return trobat;
+    }
+// Muestra el estado actual separando cada carácter con un espacio para legibilidad.
+    public static void mostrarEstat(char[] estat) {
+// Se imprime cada carácter seguido de un espacio para que parezca "_ _ a _".
+        for (int i = 0; i < estat.length; i++) 
+        System.out.print(estat[i] + " ");
+        System.out.println();
+    }
+// Comprueba si quedan guiones bajos en el estado.
+// Si no hay ninguno, la palabra está completada.
+   public static boolean paraulaCompletada(char[] estat) {
+    for (int i = 0; i < estat.length; i = i++) {
+           if (estat[i] == '_') {
+               // Si encontramos un guion, aún no está completa.
+               return false;
+           }
+       }
+    // Si no se encontró ningún guion, la palabra está completa.
+return true;
+   }
+        </pre>
+    </div>
+
+    <!-- Ejercicio Zeros -->
+    <div class="exercise">
+        <h2>2️⃣ Zeros (Buscador de ceros)</h2>
+        <pre>
+​​package org.yourcompany.yourproject; // Indica el paquete donde se encuentra esta clase.
+import java.util.Random; // Necesario para generar posiciones aleatorias.
+import java.util.Scanner; // Necesario para leer datos del teclado.
+public class Zeros { // Declaración de la clase principal Zeros.
+   public static void main(String[] args) { // Método principal del programa.
+       Scanner teclat = new Scanner(System.in); // Scanner para leer entrada por teclado.
+       char[][] matriu = new char[5][5]; // Crea una matriz 5x5 de caracteres para el tablero.
+       inicialitzar(matriu); // Rellena el tablero con 'X'.
+       generarZeros(matriu); // Coloca cinco '0' en posiciones aleatorias.
+       int encerts= 0; // Contador de aciertos.
+       int intents= 0; // Contador de intentos (máx 8).
+       while (intents < 8) { // Bucle principal del juego (8 intentos).
+           imprimir(matriu); // Muestra el tablero al usuario (ocultando ceros).
+           System.out.print("Introdueix la fila 1-5: "); // Pide fila.
+           int fila = llegirNumero(5) - 1; // Lee un número válido y lo convierte a índice (0-4).
+           System.out.print("Introdueix la columna 1-5: "); // Pide columna.
+           int columna = llegirNumero(5) - 1; // Lee el número y lo ajusta a índice.
+           if (matriu[fila][columna] == '0') { // Si la casilla contiene un cero oculto...
+               matriu[fila][columna] = 'E'; // Marca como 'E' → acertado.
+               encerts++; // Incrementa aciertos.
+               System.out.println("Has encertat!"); // Mensaje de éxito.
+           } else if (matriu[fila][columna] == 'X') { // Si estaba oculta y no había un cero...
+               matriu[fila][columna] = 'D'; // Marca como 'D' → destapado sin éxito.
+               System.out.println("Has fallat!"); // Mensaje de fallo.      
+           } else { // Si ya era 'E' o 'D'...
+               System.out.println("Ja has provat aquesta posició!"); // Ya estaba revelada.
+           }
+           intents++; // Aumenta el número de intentos.
+       }
+       imprimir(matriu); // Muestra el tablero final.
+       System.out.println("El joc ha acabat. Nombre d'encerts: " + encerts); // Muestra resultado.
+   }
+   public static void inicialitzar(char[][] matriu) { // Método para llenar la matriz con 'X'.
+       for (int i = 0; i < matriu.length; i++) { // Recorre filas.
+           for (int j = 0; j < matriu[i].length; j++) { // Recorre columnas.
+               matriu[i][j] = 'X'; // Pone 'X' en cada casilla.
+           }
+       }
+   }
+   public static void generarZeros(char[][] matriu) { // Método para poner 5 ceros aleatorios.
+       Random generador = new Random(); // Generador de números aleatorios.
+       int count = 0; // Cuenta cuántos ceros se han colocado.
+       while (count < 5) { // Mientras falten ceros por colocar...
+           int i = generador.nextInt(0,5); // Número aleatorio entre 0-4 para la fila.
+           int j = generador.nextInt(0,5); // Número aleatorio entre 0-4 para la columna.
+           if (matriu[i][j] != '0') { // Solo coloca un cero si la casilla no tenía uno.
+               matriu[i][j] = '0'; // Coloca el cero.
+               count++; // Incrementa el contador.
+           }
+       }
+   }
+   public static void imprimir(char[][] matriu) { // Muestra el tablero al usuario.
+       for (int i = 0; i < matriu.length; i++) { // Recorre filas.
+           for (int j = 0; j < matriu[i].length; j++) { // Recorre columnas.
+              
+               if (matriu[i][j] == '0') { // Si la casilla contiene un cero sin descubrir...
+                   System.out.print("X "); // Lo oculta imprimiendo una 'X'.
+              
+               } else { // Si es 'X', 'E' o 'D'
+                   System.out.print(matriu[i][j] + " "); // Muestra el carácter real.
+               }
+           }
+           System.out.println(); // Salto de línea después de cada fila.
+       }
+   }
+   public static int llegirNumero(int maxim) { // Método para leer un número válido.
+       Scanner teclat = new Scanner(System.in); // Nuevo scanner (mejorable, ideal sería reutilizar).
+       int num = 0; // Variable para almacenar el número introducido.
+       boolean correcte = false; // Controla si la entrada es válida.
+       while (!correcte) { // Repite hasta que el número esté entre 1 y 'maxim'.
+           num = teclat.nextInt(); // Lee el número.
+           if (num >= 1 && num <= maxim) { // Si está en el rango correcto...
+               correcte = true; // Finaliza el bucle.
+           } else { // Si no es válido...
+               System.out.print("Número incorrecte. Torna a provar: "); // Pide repetir.
+           }
+       }
+       return num; // Devuelve el número válido.
+   }
+} 
+
+        </pre>
+   <!-- Guía de Parámetros debajo del ejercicio Zeros -->
+        <section class="parametros">
+          <h2>Guía Rápida para Parámetros de Métodos</h2>
+
+          <div class="regla">
+            <h3>1️⃣ Pregúntate: "¿Qué necesita el método para hacer su trabajo?"</h3>
+            <p>Todo lo que el método necesita pero <strong>no puede obtener solo</strong> debe ir como parámetro.</p>
+            <p><em>Ejemplo:</em> Para actualizar el estado de una palabra, necesitamos el estado actual, la palabra y la letra.</p>
+          </div>
+
+          <div class="regla">
+            <h3>2️⃣ Variables globales no necesitan parámetro</h3>
+            <p>Si el método puede acceder a la información directamente porque es global, no hace falta pasarla.</p>
+            <p><em>Ejemplo:</em> Tu array de palabras `PARAULES` es global → no lo pasas como parámetro.</p>
+          </div>
+
+          <div class="regla">
+            <h3>3️⃣ Lo que puede crear el método no se pasa</h3>
+            <p>Si el método puede generar la información internamente, no hace falta pasarla.</p>
+            <p><em>Ejemplo:</em> Crear un objeto `Random` dentro de un método que devuelve una palabra aleatoria.</p>
+          </div>
+
+          <div class="regla">
+            <h3>4️⃣ Pensar en frase: "Para hacer esto, necesito ..."</h3>
+            <p>Escribe mentalmente lo que necesita el método. Todo eso → parámetro.</p>
+            <p><em>Ejemplo:</em> "Para mostrar el dibujo necesito saber cuántos errores hay" → parámetro `int errors`.</p>
+          </div>
+
+          <div class="regla">
+            <h3>5️⃣ Tip extra: Parámetro vs global</h3>
+            <ul>
+              <li><strong>Parámetro:</strong> información que puede variar en cada llamada.</li>
+              <li><strong>Global:</strong> información constante o compartida entre métodos.</li>
+            </ul>
+          </div>
+        </section>
+    </div>
+</div>
+
+<section>
+    <pre>
+        import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclat = new Scanner(System.in);
+        // Contador de apariciones del carácter
+        int cont = 0; 
+        System.out.println("Entra una frase: ");
+        String frase = teclat.nextLine(); 
+        // Pedimos un carácter para buscar dentro de la frase
+        System.out.println("Ara entra un caràcter per buscar: ");
+        // next() lee una "palabra", charAt(0) toma el primer carácter de esa palabra
+        char car = teclat.next().charAt(0);
+        // Convertimos la frase (String) en un array de caracteres
+        // Esto hace más fácil recorrerla posición por posición
+        char[] abc = frase.toCharArray();  
+        // Flag (bandera) para indicar si el carácter ha sido encontrado al menos una vez
+        boolean fi = false;  
+        // Recorremos la frase usando un FOR con índice
+        // Esto permite saber la posición exacta de cada carácter
+        for (int i = 0; i < abc.length; i++) { 
+            // Si el carácter en la posición i coincide con el buscado...
+            if (abc[i] == car) {
+                fi = true;  // Marcamos que el carácter ha sido encontrado
+                cont++;     // Aumentamos el contador de apariciones
+                // Mostramos la posición donde aparece (posición empieza desde 0)
+                System.out.println("El caràcter " + car + 
+                                   " es troba dins de la cadena en la posició: " + i);
+            }
+        }
+        // Si fi es true, significa que al menos una coincidencia se encontró
+        if (fi == true) {
+            System.out.println("El caràcter " + car + " surt: " + cont + " vegades");
+        } else {
+            // Si fi es false, el carácter no aparece en la frase
+            System.out.println("El caràcter " + car + " no apareix a la frase.");
+        }
+    }
+}
+    </pre>
+</section>
+
+
+</body>
+</html>
